@@ -28,7 +28,7 @@
   - **下半部分**：49 键钢琴键盘，精准覆盖标准调弦 24 品吉他最低音至最高音（`E2 – E6`，四个完整八度），支持鼠标点击、滑动刮奏以及电脑键盘直弹中央八度。
 - **吉他 → 钢琴模式（Guitar → Piano）**
   - 点击任意品格或空弦，实时触发 **Web Audio API（Karplus-Strong 物理建模）** 电吉他清音拨弦声，同时精准高亮钢琴上对应音高的琴键。
-  - **音阶扩展（开/关）**：以所点品格音为主音（Tonic），高亮全指板与钢琴上的音阶内音，清晰区分主音与音阶音。
+  - **音阶扩展（开/关）与音阶锁定**：以所点品格音为主音（Tonic），高亮全指板与钢琴上的音阶内音，清晰区分主音与音阶音；点击 **锁定** 后即可固定当前音阶，照着音阶自由点击练习其他音符而不切调。
 - **钢琴 → 吉他模式（Piano → Guitar）**
   - 按下钢琴琴键发出温暖的多泛音合成钢琴声，高亮指板上对应精确音高的所有品格位置。
   - **同音名高亮（开/关）**：例如按下 `C4` 时，精确音高 `C4` 显示为朱红色，指板上其余八度的 `C`（如 `C3 / C5 / C6`）同步以钴蓝色高亮，快速建立全指板音名视野。
@@ -61,7 +61,7 @@
   - **Lower Panel**: 49-key piano keyboard covering the exact pitch span of a 24-fret standard-tuned guitar (`E2 – E6`, four full octaves), playable via click, drag glissando, or computer keyboard (`A–K` with sharps `W E T Y U`).
 - **Guitar → Piano Mode**
   - Click any fret or open string to hear a clean electric guitar pluck (**Karplus-Strong physical modeling**) and highlight the exact matching key on the piano.
-  - **Scale Extension (`ON` / `OFF`)**: Treats the clicked fret as the tonic (root) and highlights scale tones across the entire fretboard and piano.
+  - **Scale Extension (`ON` / `OFF`) & Scale Lock**: Treats the clicked fret as the tonic (root) and highlights scale tones across the entire fretboard and piano. Click **Lock** to freeze the active scale root while freely playing other notes along the scale.
 - **Piano → Guitar Mode**
   - Press any piano key to hear a warm multi-harmonic piano tone and highlight every exact-pitch fret position on the guitar neck.
   - **All Octaves (`ON` / `OFF`)**: Pressing a note such as `C4` highlights exact `C4` frets in vermilion and all other-octave `C` frets (`C3`, `C5`, `C6`) in cobalt blue.

@@ -22,6 +22,9 @@
     labelMode: 'note',       // 'note' | 'interval' | 'solfege'
     scaleEnabled: false,
     scaleId: 'major',
+    scaleLocked: false,
+    lockedScaleRootPc: null,
+    lockedScaleRootMidi: null,
     showAllOctaves: false,   // Active in Piano -> Guitar mode (e.g. C4 lights all C on fretboard)
     holdMode: false,         // Multi-note Chord Hold mode
     showKeyHints: false,
@@ -57,6 +60,7 @@
     dom.scaleToggleBtn = document.getElementById('scale-toggle-btn');
     dom.scaleSelect = document.getElementById('scale-select');
     dom.scaleSelectWrap = document.getElementById('scale-select-wrap');
+    dom.scaleLockBtn = document.getElementById('scale-lock-btn');
     dom.sameNoteWrap = document.getElementById('same-note-wrap');
     dom.sameNoteBtn = document.getElementById('same-note-btn');
     dom.holdModeBtn = document.getElementById('hold-mode-btn');
@@ -210,6 +214,23 @@
   /**
    * Play active chord (in Hold mode) or active scale (when Scale Extension is ON).
    */
+  function getActiveScaleRoot() {
+    if (!state.scaleEnabled) return { pc: null, midi: null };
+    if (state.scaleLocked && state.lockedScaleRootPc !== null) {
+      return { pc: state.lockedScaleRootPc, midi: state.lockedScaleRootMidi };
+    }
+    if (state.primaryMidi !== null) {
+      return { pc: Theory.midiToPitchClass(state.primaryMidi), midi: state.primaryMidi };
+    }
+    return { pc: null, midi: null };
+  }
+
+  function unlockScale() {
+    state.scaleLocked = false;
+    state.lockedScaleRootPc = null;
+    state.lockedScaleRootMidi = null;
+  }
+
   function handlePlayAction() {
     stopSequencePlayback();
     const instrument = state.mode === 'piano-to-guitar' ? 'piano' : 'guitar';
@@ -235,12 +256,13 @@
       return;
     }
 
-    if (state.scaleEnabled && state.primaryMidi !== null) {
+    const scaleRoot = getActiveScaleRoot();
+    if (state.scaleEnabled && scaleRoot.midi !== null) {
       const range = Theory.getTuningRange(state.tuningId);
       // Ensure 1-octave ascending scale fits inside the piano/guitar range
-      const startMidi = state.primaryMidi + 12 <= range.maxMidi
-        ? state.primaryMidi
-        : state.primaryMidi - 12;
+      const startMidi = scaleRoot.midi + 12 <= range.maxMidi
+        ? scaleRoot.midi
+        : scaleRoot.midi - 12;
       const sequence = Theory.getScaleNoteSequence(startMidi, state.scaleId, 1);
       const stepMs = 230;
       state.isPlayingSequence = true;
@@ -285,6 +307,7 @@
     state.clickedFretKey = null;
     state.heldNotes.clear();
     state.heldFretKeys.clear();
+    unlockScale();
     syncUI();
   }
 
@@ -308,9 +331,10 @@
 
     let scalePitchClasses = null;
     let scaleRootPc = null;
+    const scaleRoot = getActiveScaleRoot();
 
-    if (state.scaleEnabled && state.primaryMidi !== null && !quiz.active) {
-      scaleRootPc = Theory.midiToPitchClass(state.primaryMidi);
+    if (state.scaleEnabled && scaleRoot.pc !== null && !quiz.active) {
+      scaleRootPc = scaleRoot.pc;
       scalePitchClasses = Theory.getScalePitchClasses(scaleRootPc, state.scaleId);
     }
 
@@ -404,14 +428,16 @@
       `);
     }
 
-    if (state.scaleEnabled && state.primaryMidi !== null) {
-      const rootPc = Theory.midiToPitchClass(state.primaryMidi);
+    const scaleRoot = getActiveScaleRoot();
+    if (state.scaleEnabled && scaleRoot.pc !== null) {
+      const rootPc = scaleRoot.pc;
       const rootName = Theory.pitchClassToName(rootPc, state.accidental);
       const scaleLabel = I18n.t(`scale_${state.scaleId}`);
       const formula = Theory.getScaleFormulaNames(rootPc, state.scaleId, state.accidental).join(' ');
+      const lockBadge = state.scaleLocked ? ' 🔒' : '';
       chips.push(`
         <div class="inspector-item is-scale">
-          <span class="inspector-k">${I18n.t('inspectorActiveScale')}</span>
+          <span class="inspector-k">${I18n.t('inspectorActiveScale')}${lockBadge}</span>
           <span class="inspector-v">${rootName} ${scaleLabel} <small class="inspector-sub is-mono">${formula}</small></span>
         </div>
       `);
@@ -467,6 +493,14 @@
       dom.scaleSelect.appendChild(opt);
     });
     dom.scaleSelect.value = currentScale;
+
+    if (state.scaleLocked && state.lockedScaleRootPc !== null) {
+      const rootName = Theory.pitchClassToName(state.lockedScaleRootPc, state.accidental);
+      dom.scaleLockBtn.querySelector('.btn-text').textContent = I18n.t('scaleLockedLabel', { root: rootName });
+    } else {
+      dom.scaleLockBtn.querySelector('.btn-text').textContent = I18n.t('scaleLockLabel');
+    }
+    dom.scaleLockBtn.title = I18n.t('scaleLockTooltip');
 
     dom.sameNoteBtn.querySelector('.switch-label').textContent = I18n.t('sameNoteLabel');
     dom.sameNoteBtn.querySelector('.switch-state').textContent = state.showAllOctaves
@@ -561,6 +595,11 @@
     dom.scaleSelectWrap.classList.toggle('is-disabled', !state.scaleEnabled);
     dom.scaleSelect.disabled = !state.scaleEnabled;
 
+    const scaleRoot = getActiveScaleRoot();
+    const canLockScale = state.scaleEnabled && scaleRoot.pc !== null;
+    dom.scaleLockBtn.disabled = !canLockScale;
+    dom.scaleLockBtn.classList.toggle('is-locked', state.scaleLocked && canLockScale);
+
     // Highlight "Show All Same Note Names" prominently in Piano -> Guitar mode
     dom.sameNoteWrap.classList.toggle('is-hidden-mode', isG2P);
     dom.sameNoteBtn.classList.toggle('is-on', state.showAllOctaves);
@@ -576,10 +615,10 @@
     });
 
     const canPlay = (state.holdMode && state.heldNotes.size > 0) ||
-      (state.scaleEnabled && state.primaryMidi !== null);
+      (state.scaleEnabled && scaleRoot.midi !== null);
     dom.playActionBtn.disabled = !canPlay;
 
-    const hasSelection = state.primaryMidi !== null || state.heldNotes.size > 0;
+    const hasSelection = state.primaryMidi !== null || state.heldNotes.size > 0 || state.scaleLocked;
     dom.clearBtn.disabled = !hasSelection;
 
     piano.setGlissandoEnabled(!state.holdMode);
@@ -614,11 +653,26 @@
 
     dom.scaleToggleBtn.addEventListener('click', () => {
       state.scaleEnabled = !state.scaleEnabled;
+      if (!state.scaleEnabled) {
+        unlockScale();
+      }
       syncUI();
     });
 
     dom.scaleSelect.addEventListener('change', (e) => {
       state.scaleId = e.target.value;
+      syncUI();
+    });
+
+    dom.scaleLockBtn.addEventListener('click', () => {
+      if (!state.scaleEnabled) return;
+      if (state.scaleLocked) {
+        unlockScale();
+      } else if (state.primaryMidi !== null) {
+        state.scaleLocked = true;
+        state.lockedScaleRootPc = Theory.midiToPitchClass(state.primaryMidi);
+        state.lockedScaleRootMidi = state.primaryMidi;
+      }
       syncUI();
     });
 

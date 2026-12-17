@@ -481,6 +481,32 @@ select {
   font-weight: 600;
 }
 
+.action-btn.is-lock-btn .icon-lock-closed {
+  display: none;
+}
+
+.action-btn.is-lock-btn.is-locked {
+  background: var(--accent-scale);
+  border-color: var(--accent-scale);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(28, 142, 105, 0.28);
+}
+
+.action-btn.is-lock-btn.is-locked:hover:not(:disabled) {
+  background: #167a59;
+  border-color: #167a59;
+  color: #ffffff;
+}
+
+.action-btn.is-lock-btn.is-locked .icon-lock-open {
+  display: none;
+}
+
+.action-btn.is-lock-btn.is-locked .icon-lock-closed {
+  display: block;
+}
+
 /* Mini Segmented Control */
 .mini-segment {
   display: inline-flex;
