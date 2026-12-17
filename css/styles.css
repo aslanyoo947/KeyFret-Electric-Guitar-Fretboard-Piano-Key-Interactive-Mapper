@@ -1,0 +1,1403 @@
+/* ==========================================================================
+   KeyFret — Studio Light Design System
+   Minimalist alabaster workspace · Tactile rosewood fretboard · Ivory piano
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --bg-canvas: #f5f3ee;
+  --bg-card: #ffffff;
+  --bg-recessed: #eeebe4;
+  --bg-hover: #f7f5f0;
+
+  /* Borders */
+  --border-subtle: #e6e2d9;
+  --border-strong: #d4cec2;
+
+  /* Ink */
+  --ink-primary: #1c1a17;
+  --ink-secondary: #625d55;
+  --ink-muted: #928c81;
+
+  /* Semantic Musical Accents */
+  --accent-exact: #d9522b;
+  --accent-exact-soft: #fdf0eb;
+  --accent-exact-ring: rgba(217, 82, 43, 0.28);
+
+  --accent-octave: #2e6fd9;
+  --accent-octave-soft: #edf4fd;
+
+  --accent-scale: #1c8e69;
+  --accent-scale-soft: #eaf6f1;
+
+  --accent-success: #1b8a5a;
+  --accent-error: #c93b3b;
+
+  /* Fretboard Luthier Palette */
+  --wood-top: #342c27;
+  --wood-mid: #28211d;
+  --wood-bot: #1f1916;
+  --nut-ivory: #f1ece1;
+  --fret-wire: #b9b1a4;
+  --inlay-pearl: rgba(236, 229, 214, 0.32);
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+
+  /* Radii & Shadows */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-card: 0 1px 2px rgba(24, 21, 18, 0.04), 0 8px 24px rgba(24, 21, 18, 0.035);
+  --shadow-pill: 0 1px 2px rgba(24, 21, 18, 0.06);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* ==========================================================================
+   App Shell
+   ========================================================================== */
+
+.app-shell {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 16px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.app-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 4px 2px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.brand-subtitle {
+  margin: 1px 0 0;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+/* Primary Mode Segmented Control */
+.mode-switcher {
+  display: inline-flex;
+  padding: 4px;
+  background: var(--bg-recessed);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  gap: 4px;
+}
+
+.mode-btn {
+  border: none;
+  background: transparent;
+  padding: 7px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  white-space: nowrap;
+}
+
+.mode-btn:hover {
+  color: var(--ink-primary);
+}
+
+.mode-btn.is-active {
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  box-shadow: 0 1px 3px rgba(24, 21, 18, 0.1), 0 0 0 1px rgba(24, 21, 18, 0.04);
+}
+
+/* Header Right Actions */
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.icon-pill-btn,
+.icon-only-btn,
+.lang-btn {
+  height: 34px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  box-shadow: var(--shadow-pill);
+  transition: all 0.16s ease;
+}
+
+.icon-pill-btn {
+  padding: 0 13px;
+}
+
+.icon-only-btn {
+  width: 34px;
+  padding: 0;
+}
+
+.lang-btn {
+  min-width: 44px;
+  padding: 0 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.icon-pill-btn:hover,
+.icon-only-btn:hover,
+.lang-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+  background: var(--bg-hover);
+}
+
+.icon-pill-btn.is-active {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: #ffffff;
+}
+
+.icon-only-btn .icon-sound-off {
+  display: none;
+}
+
+.icon-only-btn.is-muted {
+  color: var(--accent-error);
+  background: #fdf2f2;
+  border-color: #f2d0d0;
+}
+
+.icon-only-btn.is-muted .icon-sound-on {
+  display: none;
+}
+
+.icon-only-btn.is-muted .icon-sound-off {
+  display: block;
+}
+
+/* ==========================================================================
+   Control Ribbon
+   ========================================================================== */
+
+.control-ribbon {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.control-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--border-subtle);
+}
+
+/* Toggle Chips */
+.toggle-chip {
+  height: 32px;
+  padding: 0 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-hover);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.toggle-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+.toggle-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  transition: background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.switch-state {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(28, 26, 23, 0.06);
+  color: var(--ink-muted);
+}
+
+/* Scale toggle active (Emerald) */
+.toggle-chip.is-on {
+  background: var(--accent-scale-soft);
+  border-color: rgba(28, 142, 105, 0.35);
+  color: #12664b;
+}
+
+.toggle-chip.is-on .toggle-dot {
+  background: var(--accent-scale);
+  box-shadow: 0 0 0 3px rgba(28, 142, 105, 0.18);
+}
+
+.toggle-chip.is-on .switch-state {
+  background: var(--accent-scale);
+  color: #ffffff;
+}
+
+/* Same-note-name toggle active (Cobalt) */
+.toggle-chip.is-blue-accent.is-on {
+  background: var(--accent-octave-soft);
+  border-color: rgba(46, 111, 217, 0.35);
+  color: #1f53a8;
+}
+
+.toggle-chip.is-blue-accent.is-on .toggle-dot {
+  background: var(--accent-octave);
+  box-shadow: 0 0 0 3px rgba(46, 111, 217, 0.18);
+}
+
+.toggle-chip.is-blue-accent.is-on .switch-state {
+  background: var(--accent-octave);
+  color: #ffffff;
+}
+
+/* Chord Hold toggle active (Vermilion) */
+.toggle-chip.is-warm-accent.is-on {
+  background: var(--accent-exact-soft);
+  border-color: rgba(217, 82, 43, 0.35);
+  color: #a73818;
+}
+
+.toggle-chip.is-warm-accent.is-on .toggle-dot {
+  background: var(--accent-exact);
+  box-shadow: 0 0 0 3px rgba(217, 82, 43, 0.18);
+}
+
+.toggle-chip.is-warm-accent.is-on .switch-state {
+  background: var(--accent-exact);
+  color: #ffffff;
+}
+
+.same-note-wrap.is-hidden-mode {
+  display: none;
+}
+
+/* Select Dropdown */
+.select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.select-wrap::after {
+  content: '';
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid var(--ink-secondary);
+  border-bottom: 1.5px solid var(--ink-secondary);
+  transform: translateY(-65%) rotate(45deg);
+  pointer-events: none;
+}
+
+.select-wrap.is-disabled {
+  opacity: 0.48;
+}
+
+.studio-select {
+  height: 32px;
+  padding: 0 26px 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.studio-select::-ms-expand {
+  display: none;
+}
+
+.studio-select:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+.studio-select:disabled {
+  cursor: not-allowed;
+}
+
+/* Compact Action Buttons */
+.action-btn {
+  height: 32px;
+  padding: 0 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.action-btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+  background: var(--bg-hover);
+}
+
+.action-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.action-btn.is-active {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: #ffffff;
+}
+
+.action-btn.is-primary-soft:not(:disabled) {
+  background: var(--accent-exact-soft);
+  border-color: rgba(217, 82, 43, 0.28);
+  color: #b43e1c;
+  font-weight: 600;
+}
+
+.action-btn.is-primary-soft:hover:not(:disabled) {
+  background: #fbe4da;
+}
+
+.action-btn.is-mono-btn {
+  min-width: 32px;
+  padding: 0 8px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Mini Segmented Control */
+.mini-segment {
+  display: inline-flex;
+  background: var(--bg-recessed);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+  gap: 2px;
+}
+
+.mini-seg-btn {
+  height: 26px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mini-seg-btn:hover {
+  color: var(--ink-primary);
+}
+
+.mini-seg-btn.is-active {
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  box-shadow: 0 1px 2px rgba(24, 21, 18, 0.08);
+}
+
+/* ==========================================================================
+   Optional Quiz Drawer
+   ========================================================================== */
+
+.quiz-banner {
+  background: var(--bg-card);
+  border: 1px solid rgba(217, 82, 43, 0.25);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.quiz-banner[hidden] {
+  display: none;
+}
+
+.quiz-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quiz-target-pill {
+  min-width: 54px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: var(--accent-exact);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(217, 82, 43, 0.28);
+}
+
+.quiz-prompt-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.quiz-prompt-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.quiz-feedback {
+  font-size: 12px;
+  min-height: 16px;
+}
+
+.quiz-feedback.is-correct {
+  color: var(--accent-success);
+  font-weight: 600;
+}
+
+.quiz-feedback.is-wrong {
+  color: var(--accent-error);
+  font-weight: 500;
+}
+
+.quiz-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quiz-stats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.quiz-stat-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-recessed);
+  color: var(--ink-secondary);
+}
+
+.quiz-stat-pill.is-streak {
+  background: var(--accent-scale-soft);
+  color: #146a4d;
+}
+
+/* ==========================================================================
+   Inspector Bar & Color Legend
+   ========================================================================== */
+
+.inspector-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 2px 4px;
+  min-height: 30px;
+}
+
+.inspector-content {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.inspector-placeholder {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.inspector-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+}
+
+.inspector-item.is-accent {
+  background: var(--accent-exact-soft);
+  border-color: rgba(217, 82, 43, 0.25);
+}
+
+.inspector-item.is-scale {
+  background: var(--accent-scale-soft);
+  border-color: rgba(28, 142, 105, 0.25);
+}
+
+.inspector-k {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.inspector-v {
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.inspector-sub {
+  font-weight: 500;
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  margin-left: 3px;
+}
+
+.is-mono {
+  font-family: var(--font-mono);
+}
+
+.color-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-dot.is-exact {
+  background: var(--accent-exact);
+}
+
+.legend-dot.is-octave {
+  background: var(--accent-octave);
+}
+
+.legend-dot.is-root {
+  background: var(--accent-exact);
+  box-shadow: inset 0 0 0 2px #ffffff, 0 0 0 1.5px var(--accent-exact);
+}
+
+.legend-dot.is-scale {
+  background: var(--accent-scale);
+}
+
+/* ==========================================================================
+   Main Workspace & Instrument Cards
+   ========================================================================== */
+
+.workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.instrument-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px 16px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.instrument-card.is-source-panel {
+  border-color: rgba(217, 82, 43, 0.28);
+  box-shadow: 0 2px 6px rgba(24, 21, 18, 0.04), 0 10px 28px rgba(217, 82, 43, 0.05);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.card-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.card-meta {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+}
+
+.card-head-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mode-hint {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.role-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg-recessed);
+  color: var(--ink-secondary);
+}
+
+.instrument-card.is-source-panel .role-badge {
+  background: var(--accent-exact-soft);
+  color: #b73e1b;
+}
+
+/* ==========================================================================
+   Electric Guitar 24-Fret Fretboard
+   ========================================================================== */
+
+.fretboard-scroll {
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.fretboard-inner {
+  min-width: 980px;
+  user-select: none;
+}
+
+.fret-numbers-row {
+  display: grid;
+  align-items: center;
+  padding: 0 2px;
+}
+
+.fret-numbers-row.is-top {
+  margin-bottom: 6px;
+}
+
+.fret-numbers-row.is-bottom {
+  margin-top: 6px;
+}
+
+.fret-number-item {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.fret-number-item.is-open-label {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.fret-number-item.is-dot-marker {
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.fret-number-item.is-octave-marker {
+  color: var(--accent-exact);
+  font-weight: 700;
+}
+
+.fretboard-neck {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--wood-top) 0%, var(--wood-mid) 52%, var(--wood-bot) 100%);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 -2px 6px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(24, 21, 18, 0.14);
+  padding: 7px 0;
+}
+
+/* Subtle horizontal wood grain shimmer */
+.fretboard-neck::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.015) 0px,
+    rgba(255, 255, 255, 0.015) 2px,
+    transparent 2px,
+    transparent 7px
+  );
+  pointer-events: none;
+}
+
+.fretboard-inlays-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  pointer-events: none;
+}
+
+.fret-bg-col {
+  position: relative;
+  border-right: 1.5px solid rgba(206, 198, 185, 0.42);
+}
+
+.fret-bg-col.is-open-col {
+  background: rgba(245, 242, 236, 0.96);
+  border-right: 6px solid var(--nut-ivory);
+  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.35);
+}
+
+.fret-bg-col:last-child {
+  border-right: none;
+}
+
+.fret-inlay-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 252, 245, 0.62), var(--inlay-pearl));
+  transform: translate(-50%, -50%);
+}
+
+.fret-inlay-dot.is-double-top {
+  top: 33.33%;
+}
+
+.fret-inlay-dot.is-double-bottom {
+  top: 66.67%;
+}
+
+/* Individual Guitar String Rows */
+.fret-string-row {
+  position: relative;
+  display: grid;
+  height: 36px;
+  align-items: center;
+  z-index: 2;
+}
+
+.guitar-string-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(180deg, #f3efe8 0%, #aba296 55%, #6d655b 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.guitar-string-line.is-wound {
+  background: repeating-linear-gradient(
+    90deg,
+    #d4c7b4 0px,
+    #d4c7b4 2px,
+    #8c7f6f 2px,
+    #8c7f6f 3.5px
+  );
+}
+
+.guitar-string-line.is-vibrating {
+  animation: stringVibrate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes stringVibrate {
+  0%   { transform: translateY(calc(-50% - 2.2px)); filter: brightness(1.35); }
+  20%  { transform: translateY(calc(-50% + 2.0px)); }
+  40%  { transform: translateY(calc(-50% - 1.4px)); }
+  60%  { transform: translateY(calc(-50% + 1.0px)); }
+  80%  { transform: translateY(calc(-50% - 0.5px)); }
+  100% { transform: translateY(-50%); filter: brightness(1); }
+}
+
+/* Interactive Fret Cells */
+.fret-cell {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+}
+
+.open-string-idle {
+  position: relative;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid #d5cfc4;
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.14s ease, border-color 0.14s ease;
+}
+
+.fret-cell.is-open:hover .open-string-idle {
+  border-color: var(--accent-exact);
+}
+
+.fret-cell.is-open.has-active-dot .open-string-idle {
+  opacity: 0;
+}
+
+.fret-note-dot {
+  position: absolute;
+  z-index: 3;
+  min-width: 25px;
+  height: 25px;
+  padding: 0 4px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.76);
+  transition: opacity 0.14s ease, transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), background 0.14s ease, box-shadow 0.14s ease;
+  pointer-events: none;
+}
+
+/* Subtle Hover Preview */
+.fret-cell:hover .fret-note-dot {
+  opacity: 0.92;
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink-primary);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.fret-cell.has-active-dot .fret-note-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Exact Pitch / Clicked Note (Vermilion) */
+.fret-cell.state-exact .fret-note-dot {
+  background: var(--accent-exact);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(217, 82, 43, 0.55);
+}
+
+.fret-cell.state-clicked .fret-note-dot {
+  transform: scale(1.09);
+  box-shadow: 0 0 0 2.5px #ffffff, 0 3px 12px rgba(217, 82, 43, 0.65);
+}
+
+/* Same Note Name in Other Octaves (Cobalt) */
+.fret-cell.state-octave .fret-note-dot {
+  background: var(--accent-octave);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(46, 111, 217, 0.45);
+}
+
+/* Scale Root (Vermilion + Crisp Inner Ring) */
+.fret-cell.state-scale-root .fret-note-dot {
+  background: var(--accent-exact);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85), 0 2px 8px rgba(217, 82, 43, 0.45);
+}
+
+/* Scale Tone (Emerald Teal) */
+.fret-cell.state-scale .fret-note-dot {
+  background: var(--accent-scale);
+  color: #ffffff;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Sequence Playback Active Pulse */
+.fret-cell.state-playing .fret-note-dot {
+  transform: scale(1.18);
+  background: #ff6b3d;
+  color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.95), 0 0 16px rgba(255, 107, 61, 0.85);
+}
+
+/* Quiz Feedback */
+.fret-cell.state-quiz-hit .fret-note-dot {
+  background: var(--accent-success);
+  color: #ffffff;
+  transform: scale(1.14);
+  box-shadow: 0 0 0 3px #ffffff, 0 3px 12px rgba(27, 138, 90, 0.6);
+}
+
+.fret-cell.state-quiz-miss .fret-note-dot {
+  background: var(--accent-error);
+  color: #ffffff;
+  transform: scale(1.06);
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+/* ==========================================================================
+   Piano Keyboard (E2 – E6, 49 Keys in Standard Tuning)
+   ========================================================================== */
+
+.piano-scroll {
+  overflow-x: auto;
+  padding: 2px 0 4px;
+}
+
+.piano-keyboard {
+  position: relative;
+  min-width: 920px;
+  height: 176px;
+  border-radius: 10px;
+  background: #d8d3c9;
+  padding: 4px 4px 5px;
+  box-shadow: inset 0 2px 5px rgba(24, 21, 18, 0.14);
+  user-select: none;
+}
+
+.piano-white-layer {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.piano-black-layer {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  height: 61%;
+  pointer-events: none;
+}
+
+.piano-key {
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  outline: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+  transition: background 0.1s ease, transform 0.08s ease, box-shadow 0.1s ease;
+}
+
+/* White Ivory Keys */
+.piano-key.is-white {
+  height: 100%;
+  background: linear-gradient(180deg, #fcfbf9 0%, #ffffff 74%, #f4f1ea 100%);
+  border-right: 1px solid #dbd6cc;
+  border-bottom: 3px solid #ded9ce;
+  border-radius: 0 0 6px 6px;
+  padding-bottom: 8px;
+}
+
+.piano-key.is-white:first-child {
+  border-top-left-radius: 6px;
+}
+
+.piano-key.is-white:last-child {
+  border-right: none;
+  border-top-right-radius: 6px;
+}
+
+.piano-key.is-white:hover {
+  background: linear-gradient(180deg, #faf8f3 0%, #fbf9f5 75%, #eeeae0 100%);
+}
+
+.piano-key.is-white.is-pressed {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+  background: linear-gradient(180deg, #f3f0e8 0%, #f8f5ef 100%);
+}
+
+/* Black Ebony Keys */
+.piano-key.is-black {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  z-index: 5;
+  pointer-events: auto;
+  background: linear-gradient(180deg, #3c3a37 0%, #242321 70%, #191817 100%);
+  border: 1px solid #151413;
+  border-top: none;
+  border-bottom: 4px solid #0e0d0c;
+  border-radius: 0 0 5px 5px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  padding-bottom: 7px;
+}
+
+.piano-key.is-black:hover {
+  background: linear-gradient(180deg, #4a4743 0%, #2d2b29 72%, #201f1e 100%);
+}
+
+.piano-key.is-black.is-pressed {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+/* Piano Key States */
+.piano-key.is-white.state-exact {
+  background: linear-gradient(180deg, #fce2d8 0%, #fbd3c4 100%);
+  border-bottom-color: #e28d73;
+}
+
+.piano-key.is-black.state-exact {
+  background: linear-gradient(180deg, #e5633d 0%, var(--accent-exact) 75%, #b53f1e 100%);
+  border-color: #9e3518;
+}
+
+.piano-key.is-white.state-scale-root {
+  background: linear-gradient(180deg, #fef2ed 0%, #fde7de 100%);
+}
+
+.piano-key.is-black.state-scale-root {
+  background: linear-gradient(180deg, #be4c2c 0%, #99381d 80%, #7d2c15 100%);
+}
+
+.piano-key.is-white.state-scale {
+  background: linear-gradient(180deg, #f0faf6 0%, #e1f5ed 100%);
+}
+
+.piano-key.is-black.state-scale {
+  background: linear-gradient(180deg, #277f62 0%, #1a664d 80%, #134f3b 100%);
+}
+
+.piano-key.is-white.state-playing,
+.piano-key.is-black.state-playing {
+  background: linear-gradient(180deg, #ff7a52 0%, var(--accent-exact) 100%);
+  box-shadow: 0 0 12px rgba(217, 82, 43, 0.45);
+}
+
+/* Piano Key Badges */
+.piano-key-badge {
+  min-width: 21px;
+  height: 21px;
+  padding: 0 3px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.75);
+  transition: opacity 0.12s ease, transform 0.14s ease;
+  margin-bottom: 5px;
+  pointer-events: none;
+}
+
+.piano-key.is-black .piano-key-badge {
+  min-width: 17px;
+  height: 17px;
+  font-size: 8.5px;
+  margin-bottom: 2px;
+}
+
+.piano-key.state-exact .piano-key-badge {
+  opacity: 1;
+  transform: scale(1);
+  background: var(--accent-exact);
+  color: #ffffff;
+  box-shadow: 0 2px 5px rgba(217, 82, 43, 0.35);
+}
+
+.piano-key.is-black.state-exact .piano-key-badge {
+  background: #ffffff;
+  color: var(--accent-exact);
+}
+
+.piano-key.state-scale-root .piano-key-badge {
+  opacity: 1;
+  transform: scale(1);
+  background: var(--accent-exact);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+}
+
+.piano-key.state-scale .piano-key-badge {
+  opacity: 1;
+  transform: scale(1);
+  background: var(--accent-scale);
+  color: #ffffff;
+}
+
+.piano-key.is-black.state-scale .piano-key-badge,
+.piano-key.is-black.state-scale-root .piano-key-badge {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink-primary);
+}
+
+.piano-key.state-playing .piano-key-badge {
+  opacity: 1;
+  transform: scale(1.1);
+  background: #ffffff;
+  color: var(--accent-exact);
+}
+
+/* Landmark Octave Labels (E2, C3, C4, C5, C6, E6) */
+.piano-key-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  line-height: 1;
+  min-height: 11px;
+  pointer-events: none;
+}
+
+.piano-key-label.is-middle-c {
+  color: var(--accent-exact);
+  font-weight: 700;
+}
+
+/* Computer Keyboard Shortcut Hints */
+.piano-kbd-hint {
+  position: absolute;
+  top: 8px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.piano-key.is-white .piano-kbd-hint {
+  top: 66%;
+  background: rgba(28, 26, 23, 0.08);
+  color: var(--ink-secondary);
+}
+
+.piano-key.is-black .piano-kbd-hint {
+  top: 10px;
+  background: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.piano-host.show-kbd-hints .piano-kbd-hint {
+  display: inline-flex;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.app-footer {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  padding: 2px 4px 4px;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .app-shell {
+    padding: 12px 14px 16px;
+  }
+
+  .app-header {
+    grid-template-columns: 1fr auto;
+    row-gap: 10px;
+  }
+
+  .mode-switcher {
+    grid-column: 1 / -1;
+    justify-self: center;
+    order: 3;
+  }
+
+  .control-divider {
+    display: none;
+  }
+
+  .mode-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .brand-subtitle {
+    display: none;
+  }
+
+  .mode-btn {
+    padding: 6px 14px;
+    font-size: 12.5px;
+  }
+
+  .piano-keyboard {
+    height: 150px;
+  }
+}
