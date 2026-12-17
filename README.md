@@ -5,12 +5,13 @@
 **Electric Guitar 24-Fret Fretboard ↔ Piano Key Interactive Mapper**  
 **电吉他 24 品指板与钢琴琴键双向交互映射学习工具**
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-d9522b?style=flat-square)](https://aslanyoo947.github.io/KeyFret-Electric-Guitar-Fretboard-Piano-Key-Interactive-Mapper/)
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-1c8e69?style=flat-square)
-![Web Audio API](https://img.shields.io/badge/Audio-Web%20Audio%20API-d9522b?style=flat-square)
+![Web Audio API](https://img.shields.io/badge/Audio-Web%20Audio%20API-4a5568?style=flat-square)
 ![Bilingual](https://img.shields.io/badge/Language-EN%20%7C%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-2e6fd9?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/License-MIT-555555?style=flat-square)
 
-[中文介绍](#-简体中文) · [English](#-english) · [Quick Start / 快速开始](#-quick-start--快速开始) · [GitHub Pages](#-deploy-to-github-pages--在线部署)
+[**▶ Live Demo / 立即在线体验**](https://aslanyoo947.github.io/KeyFret-Electric-Guitar-Fretboard-Piano-Key-Interactive-Mapper/) · [中文介绍](#-简体中文) · [English](#-english) · [Quick Start / 快速开始](#-quick-start--快速开始)
 
 </div>
 
@@ -85,18 +86,24 @@
 
 ## 🚀 Quick Start / 快速开始
 
-### Local Use / 本地直接使用
+### 🌐 Online Demo / 在线直接使用（推荐）
+Open directly in any desktop or mobile browser—no download required:  
+无需下载或配置，点击下方链接即可在电脑或手机浏览器中直接弹奏：
+
+👉 **https://aslanyoo947.github.io/KeyFret-Electric-Guitar-Fretboard-Piano-Key-Interactive-Mapper/**
+
+### 💻 Local Use / 本地离线使用
 No Node.js, Python, or build step required:
 1. Clone or download this repository.
 2. Open `index.html` in Chrome, Edge, Firefox, or Safari (on Windows, right-click `index.html` → **Open with** → Edge / Chrome if `.html` is associated with a code editor).
 
 无需安装任何运行环境或依赖，直接用浏览器打开 `index.html` 即可开始使用。
 
-### 🌐 Deploy to GitHub Pages / 在线部署
-1. Push all files in this repository to GitHub.
+### 📦 Deploy Your Own Copy / 自行部署 GitHub Pages
+1. Fork or push all files in this repository to GitHub.
 2. Open **Settings → Pages → Build and deployment**.
 3. Under **Branch**, select `main` and `/ (root)`, then click **Save**.
-4. Wait ~1 minute and visit `https://<your-username>.github.io/KeyFret/`.
+4. Wait ~1 minute for your own live GitHub Pages URL to go online.
 
 ---
 
